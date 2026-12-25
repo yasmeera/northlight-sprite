@@ -17,7 +17,11 @@ GATEWAY = os.environ.get(
     "OPENROUTER_GATEWAY_URL",
     "http://sprite.internal/v1/gateway/openrouter/aB0WjH7F8WWBJ5XSe1we_g",
 )
-MODELS = ["liquid/lfm-3-1.7b:free", "openrouter/free", "google/gemma-4-26b-a4b-it:free"]
+MODELS = ["liquid/lfm-3-1.7b:free", "particle-ai/particle-1:free",
+          "recursive/flint-v1.1:free", "scaledown/toolcall:free",
+          "google/gemma-4-26b-a4b-it:free", "google/gemma-4-31b-it:free",
+          "z-ai/glm-5.3:free", "nvidia/nemotron-3.5-lightning:free",
+          "openrouter/free"]
 PORT = int(os.environ.get("PORT", "8080"))
 STARTED = time.time()
 HITS = {}  # ip -> [timestamps]
@@ -98,7 +102,7 @@ Minutes of the 3 moves must sum to <= {minutes}. Keep every line short."""
             "messages": [{"role": "user", "content": prompt}],
         }
         try:
-            out = http_json(GATEWAY + "/v1/chat/completions", body, timeout=90)
+            out = http_json(GATEWAY + "/v1/chat/completions", body, timeout=40)
             text = out["choices"][0]["message"].get("content") or ""
             if "MOVE:" in text or "{" in text:
                 break
